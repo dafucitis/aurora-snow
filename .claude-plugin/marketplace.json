@@ -1,0 +1,5 @@
+{
+  "name": "aurora-snow",
+  "owner": { "name": "Well Plaid" },
+  "plugins": [{ "name": "aurora-snow", "source": "./" }]
+}
