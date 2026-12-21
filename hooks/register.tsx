@@ -87,11 +87,14 @@ const STILL =
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    // Let the session finish starting before setting the backdrop: on newer
+    // Claude Code versions a backdrop set before next() is not drawn.
+    const result = await next(e)
     const set = await $.theme.set(LOOK)
     if (!set.isDrawn) {
       $.ui.status(`aurora snow: ${set.reason}`)
     }
-    return next(e)
+    return result
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
